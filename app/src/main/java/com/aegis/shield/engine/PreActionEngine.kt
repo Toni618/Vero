@@ -85,7 +85,7 @@ object PreActionEngine {
         var score = 6
 
         // 1. URL & Domain Structural Inspection
-        val urlRegex = Regex("(https?://[^\s]+|[a-zA-Z0-9-]+\.[a-zA-Z]{2,}[^\s]*)")
+        val urlRegex = Regex("""(https?://\S+|[a-zA-Z0-9-]+\.[a-zA-Z]{2,}\S*)""")
         val urls = urlRegex.findAll(text).map { it.value }.toList()
 
         for (rawUrl in urls) {
@@ -127,7 +127,7 @@ object PreActionEngine {
                     )
                 }
 
-                if (host.matches(Regex("^\d+\.\d+\.\d+\.\d+$"))) {
+                if (host.matches(Regex("""^\d+\.\d+\.\d+\.\d+$"""))) {
                     score += 40
                     findings.add(
                         ScanFinding(
