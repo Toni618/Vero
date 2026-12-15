@@ -45,10 +45,10 @@ jobs:
           rm -f app/release-keystore.jks
           keytool -genkeypair -v \
             -keystore app/release-keystore.jks \
-            -alias vero_key \
+            -alias aegis_key \
             -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass vero2026release \
-            -keypass vero2026release \
+            -storepass aegis2026shield \
+            -keypass aegis2026shield \
             -dname "CN=Vero, OU=Mobile, O=Vero, L=Global, S=Tech, C=US"
           gradle assembleRelease --no-daemon --max-workers=2
           mkdir -p dist
