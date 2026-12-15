@@ -363,7 +363,7 @@ fun ShieldRadarTab(
 
                     OutlinedTextField(
                         value = amountInput,
-                        onValueChange = { amountInput = it.filter { ch -> ch.isDigit() } },
+                        onValueChange = { onAmountChange(it.filter { ch -> ch.isDigit() }) },
                         placeholder = {
                             Text(
                                 "مبلغ احتمالی تراکنش به تومان (اختیاری)",
