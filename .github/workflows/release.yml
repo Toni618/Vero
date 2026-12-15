@@ -31,7 +31,10 @@ jobs:
       - name: Setup Android SDK (Minimal)
         uses: android-actions/setup-android@v3
         with:
-          cache: false
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;34.0.0
 
       - name: Build Signed Release APK (No Daemon, No Cache)
         run: |
